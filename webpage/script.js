@@ -95,5 +95,34 @@ form.addEventListener("submit", async (event) => {
   input.value = "";
   await loadHomeworks();
 });
-
 loadHomeworks();
+
+const ghostField = document.getElementById("ghosts");
+for (let i = 0; i < 30; i++) {
+  const ghost = document.createElement("div");
+  ghost.className = "mini-ghost";
+  ghost.style.left = `${Math.random() * 100}%`;
+  ghost.style.top = `${Math.random() * 100}%`;
+  ghost.style.width = `${28 + Math.random() * 44}px`;
+  ghost.style.height = `${36 + Math.random() * 56}px`;
+  ghost.style.setProperty("--x", `${25 + Math.random() * 50}vw`);
+  ghost.style.animationDelay = `${-Math.random() * 6}s, ${-Math.random() * 5}s`;
+  ghost.style.animationDuration = `${2 + Math.random() * 3}s, ${2 + Math.random() * 4}s`;
+  ghostField.append(ghost);
+}
+
+const scare = document.getElementById("scare");
+let scareTimer;
+
+function triggerScare() {
+  scare.classList.add("show");
+  document.body.classList.add("shaking");
+  clearTimeout(scareTimer);
+  scareTimer = setTimeout(() => {
+    scare.classList.remove("show");
+    document.body.classList.remove("shaking");
+  }, 1400);
+}
+
+document.querySelector(".ghost").addEventListener("click", triggerScare);
+
