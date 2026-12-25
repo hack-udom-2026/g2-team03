@@ -83,6 +83,13 @@ async function removeHomework(id) {
   await loadHomeworks();
 }
 
+const spookyToggle = document.getElementById("spooky-toggle");
+spookyToggle.addEventListener("click", () => {
+  const off = document.body.classList.toggle("no-spooky");
+  spookyToggle.textContent = off ? "ผีและอนิเมชั่น: ปิด" : "ผีและอนิเมชั่น: เปิด";
+  spookyToggle.setAttribute("aria-pressed", String(!off));
+});
+
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
   const title = input.value.trim();
@@ -98,7 +105,7 @@ form.addEventListener("submit", async (event) => {
 loadHomeworks();
 
 const ghostField = document.getElementById("ghosts");
-for (let i = 0; i < 30; i++) {
+for (let i = 0; i < 10; i++) {
   const ghost = document.createElement("div");
   ghost.className = "mini-ghost";
   ghost.style.left = `${Math.random() * 100}%`;
@@ -107,7 +114,7 @@ for (let i = 0; i < 30; i++) {
   ghost.style.height = `${36 + Math.random() * 56}px`;
   ghost.style.setProperty("--x", `${25 + Math.random() * 50}vw`);
   ghost.style.animationDelay = `${-Math.random() * 6}s, ${-Math.random() * 5}s`;
-  ghost.style.animationDuration = `${2 + Math.random() * 3}s, ${2 + Math.random() * 4}s`;
+  ghost.style.animationDuration = `${12 + Math.random() * 8}s, ${3 + Math.random() * 2}s`;
   ghostField.append(ghost);
 }
 

@@ -40,6 +40,106 @@ body::before {
   pointer-events: none;
 }
 
+.web {
+  position: fixed;
+  width: 210px;
+  height: 210px;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.45;
+  background-image:
+    repeating-conic-gradient(from 0deg at 0 0, transparent 0deg 15deg, rgba(215, 205, 230, 0.55) 15deg 15.8deg),
+    repeating-radial-gradient(circle at 0 0, transparent 0 27px, rgba(215, 205, 230, 0.55) 27px 28px);
+  -webkit-mask-image: radial-gradient(circle at 0 0, #000 0 208px, transparent 209px);
+  mask-image: radial-gradient(circle at 0 0, #000 0 208px, transparent 209px);
+}
+
+.web-tl {
+  top: 0;
+  left: 0;
+}
+
+.web-tr {
+  top: 0;
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.web-bl {
+  bottom: 0;
+  left: 0;
+  transform: scaleY(-1);
+}
+
+.web-br {
+  bottom: 0;
+  right: 0;
+  transform: scale(-1);
+}
+
+.hanging-spider {
+  position: fixed;
+  top: 0;
+  left: 62%;
+  width: 2px;
+  height: 110px;
+  z-index: 0;
+  pointer-events: none;
+  background: rgba(215, 205, 230, 0.5);
+  transform-origin: top center;
+  animation: spider-sway 9s ease-in-out infinite;
+}
+
+.hanging-spider::after {
+  content: "";
+  position: absolute;
+  left: -9px;
+  top: 100%;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1b0a18;
+  box-shadow: 0 0 8px rgba(255, 23, 68, 0.7), inset 0 0 0 2px #7a1e3c;
+}
+
+body.no-spooky #ghosts,
+body.no-spooky .web,
+body.no-spooky .hanging-spider,
+body.no-spooky .ghost,
+body.no-spooky .scare {
+  display: none;
+}
+
+body.no-spooky::before,
+body.no-spooky .card {
+  animation: none;
+}
+
+.spooky-toggle {
+  display: block;
+  margin: 0 auto 22px;
+  padding: 8px 16px;
+  border: 1px solid #7a1e3c;
+  border-radius: 10px;
+  background: #2c0e22;
+  color: #ffd0dd;
+  font-size: 0.95rem;
+  box-shadow: none;
+}
+
+.spooky-toggle:hover {
+  background: #5c1635;
+}
+
+@keyframes spider-sway {
+  0%, 100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
 .mini-ghost {
   position: absolute;
   background-color: #bfb8cf;
@@ -47,7 +147,7 @@ body::before {
   border-radius: 50% 50% 0 0;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 80%, 68% 100%, 50% 78%, 32% 100%, 16% 80%, 0 100%);
   filter: drop-shadow(0 0 12px rgba(255, 23, 68, 0.65));
-  animation: drift 3s ease-in-out infinite, blink 3s steps(1) infinite;
+  animation: drift 14s ease-in-out infinite, blink 3s steps(1) infinite;
 }
 
 .mini-ghost::before,
@@ -223,7 +323,7 @@ body.shaking {
   border-radius: 32px 32px 0 0;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 84% 80%, 68% 100%, 50% 78%, 32% 100%, 16% 80%, 0 100%);
   filter: drop-shadow(0 0 18px rgba(255, 23, 68, 0.8));
-  animation: wander 2.4s ease-in-out infinite, ghost-flicker 3.3s steps(1) infinite;
+  animation: wander 6s ease-in-out infinite, ghost-flicker 3.3s steps(1) infinite;
   cursor: pointer;
 }
 
